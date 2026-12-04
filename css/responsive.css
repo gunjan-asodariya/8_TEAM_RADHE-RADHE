@@ -1,0 +1,380 @@
+/* ==========================================================================
+   BUILDFLOW — FINAL RESPONSIVE SYSTEM, ACCESSIBILITY & MOTION POLISH
+   Covers Desktop (>1320px), Laptop (<=1320px), Tablet (<=960px), Mobile (<=680px)
+   ========================================================================== */
+
+/* Smooth Page Content Entry & Keyboard Accessibility */
+.app-content {
+    animation: bfPageEnter 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes bfPageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+:focus-visible {
+    outline: 2px solid var(--amber-600);
+    outline-offset: 2px;
+}
+
+/* Scrollable Table Edge Hint */
+.table-wrap {
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: var(--concrete-300) var(--surface-canvas);
+}
+
+.table-wrap::-webkit-scrollbar {
+    height: 7px;
+}
+
+.table-wrap::-webkit-scrollbar-track {
+    background: var(--surface-canvas);
+}
+
+.table-wrap::-webkit-scrollbar-thumb {
+    background-color: var(--concrete-300);
+    border-radius: 3px;
+}
+
+/* ==========================================================================
+   LAPTOP BREAKPOINT (<= 1320px)
+   ========================================================================== */
+@media (max-width: 1320px) {
+    .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .app-content {
+        padding: 22px 22px 40px;
+    }
+}
+
+/* ==========================================================================
+   COMPACT DESKTOP / LARGE TABLET (<= 1120px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+
+    .dashboard-grid,
+    .dashboard-grid--equal,
+    .dashboard-grid--three,
+    .profile-grid,
+    .reports-grid,
+    .stage-workspace,
+    .simulator-layout,
+    .details-hero,
+    .revision-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .project-summary-strip,
+    .plans-summary-strip,
+    .approvals-kpi-strip,
+    .perm-kpi-strip,
+    .sec-kpi-strip,
+    .workspace-kpi-strip,
+    .sim-delta-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================================
+   TABLET & SLIDE-OUT SIDEBAR BREAKPOINT (<= 960px)
+   ========================================================================== */
+@media (max-width: 960px) {
+    .app-sidebar {
+        transform: translateX(-100%);
+        width: min(280px, 84vw) !important;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .app-shell.mobile-nav-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    .app-shell.mobile-nav-open .sidebar-backdrop {
+        display: block;
+    }
+
+    /* Restore labels inside slide-out drawer even if desktop was collapsed */
+    .app-shell.sidebar-collapsed .brand-mark__text,
+    .app-shell.sidebar-collapsed .sidebar__section-label,
+    .app-shell.sidebar-collapsed .nav-item__label,
+    .app-shell.sidebar-collapsed .nav-item__badge,
+    .app-shell.sidebar-collapsed .sidebar__user-meta,
+    .app-shell.sidebar-collapsed .sidebar__head .brand-mark {
+        display: flex;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar__section-label,
+    .app-shell.sidebar-collapsed .sidebar__user-meta {
+        display: block;
+    }
+
+    .app-shell.sidebar-collapsed .sidebar__head {
+        justify-content: space-between;
+        padding: 0 18px;
+    }
+
+    .app-shell.sidebar-collapsed .nav-item {
+        justify-content: flex-start;
+        padding: 10px 12px;
+    }
+
+    .app-main {
+        margin-left: 0 !important;
+    }
+
+    .mobile-sidebar-toggle {
+        display: inline-flex;
+    }
+
+    .sidebar-collapse-btn#sidebarCollapseBtn {
+        display: none;
+    }
+
+    .mobile-drawer-close-btn {
+        display: inline-flex !important;
+    }
+
+    .app-topbar {
+        padding: 0 16px;
+        gap: 10px;
+    }
+
+    .app-content {
+        padding: 20px 16px 36px;
+    }
+
+    .role-switcher__label {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   MOBILE BREAKPOINT (<= 680px)
+   ========================================================================== */
+@media (max-width: 680px) {
+
+    /* Adaptive KPI Grids */
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .project-summary-strip,
+    .plans-summary-strip,
+    .approvals-kpi-strip,
+    .perm-kpi-strip,
+    .sec-kpi-strip,
+    .workspace-kpi-strip,
+    .sim-delta-grid,
+    .form-grid-2,
+    .team-picker,
+    .perm-checkbox-grid,
+    .explainer-grid,
+    .sim-actions-columns,
+    .conflict-radar-grid,
+    .vault-grid,
+    .diff-grid,
+    .capability-grid,
+    .storage-keys-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Touch-Friendly Full-Width Toolbars & Forms */
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .toolbar__group {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box,
+    .select-sm,
+    .view-toggle,
+    .toolbar__group .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .view-toggle__btn {
+        flex: 1;
+        justify-content: center;
+        min-height: 40px;
+    }
+
+    .btn,
+    .form-control,
+    .select-sm,
+    .search-box input {
+        min-height: 42px;
+    }
+
+    .btn-sm {
+        min-height: 38px;
+    }
+
+    /* Compact Panels, Banners & Headers */
+    .welcome-banner,
+    .emergency-banner,
+    .sim-sandbox-banner,
+    .bottleneck-banner {
+        padding: 18px 16px;
+    }
+
+    .welcome-banner h2 {
+        font-size: 1.25rem;
+    }
+
+    .panel__header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .panel__body {
+        padding: 16px;
+    }
+
+    .panel__footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 16px;
+    }
+
+    /* Responsive Charts */
+    .chart-box {
+        height: 230px;
+    }
+
+    /* Matrix Sticky Column Mobile Sizing */
+    .matrix-table th:first-child,
+    .matrix-table td:first-child {
+        min-width: 148px;
+        max-width: 165px;
+    }
+
+    /* Topbar Compactness on Small Phones */
+    .topbar__title {
+        font-size: 1rem;
+    }
+
+    .role-switcher {
+        max-width: 126px;
+        padding: 4px 7px;
+    }
+
+    .role-switcher select {
+        width: 100%;
+        font-size: 0.76rem;
+    }
+
+    /* Responsive Modals */
+    .modal-backdrop {
+        padding: 12px;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 92vh;
+        border-radius: var(--radius-md) var(--radius-md) var(--radius-sm) var(--radius-sm);
+    }
+
+    .modal__header,
+    .modal__body,
+    .modal__footer {
+        padding: 16px;
+    }
+
+    .modal__footer {
+        flex-direction: column-reverse;
+    }
+
+    .modal__footer .btn {
+        width: 100%;
+    }
+
+    /* Toast Positioning */
+    .toast-container {
+        right: 12px;
+        left: 12px;
+        bottom: 14px;
+        width: auto;
+        max-width: none;
+    }
+}
+
+/* ==========================================================================
+   SMALL PHONES (<= 440px)
+   ========================================================================== */
+@media (max-width: 440px) {
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar__crumb,
+    #openExplainerTopBtn {
+        display: none;
+    }
+
+    .welcome-banner__actions {
+        width: 100%;
+    }
+
+    .welcome-banner__actions .btn {
+        width: 100%;
+    }
+
+    .stage-selector-bar {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   REDUCED MOTION & PRINT SUPPORT
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+
+    .app-sidebar,
+    .app-topbar,
+    .toolbar,
+    .btn,
+    .toast-container {
+        display: none !important;
+    }
+
+    .app-main {
+        margin-left: 0 !important;
+    }
+
+    body {
+        background: #ffffff;
+    }
+}

@@ -1,0 +1,300 @@
+/* ==========================================================================
+   BUILDFLOW — AUTHENTICATION LAYOUT (LOGIN & SIGNUP)
+   ========================================================================== */
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+}
+
+/* Left Architectural Brand Panel */
+.auth-panel {
+    background-color: var(--forest-950);
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: #ffffff;
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.auth-panel__body {
+    max-width: 520px;
+}
+
+.auth-panel__title {
+    color: #ffffff;
+    font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+    margin: 18px 0 12px;
+}
+
+.auth-panel__desc {
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+}
+
+/* Demo Account Quick-Switch Grid */
+.demo-accounts-box {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-md);
+    padding: 18px;
+}
+
+.demo-accounts-box__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #f9d9a7;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.demo-role-btn {
+    text-align: left;
+    padding: 11px 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition);
+}
+
+.demo-role-btn:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: var(--amber-600);
+}
+
+.demo-role-btn__role {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.demo-role-btn__email {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.auth-security-note {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(194, 109, 10, 0.14);
+    border: 1px solid rgba(249, 217, 167, 0.3);
+    color: #fde68a;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.auth-security-note svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Right Form Column */
+.auth-main {
+    background-color: var(--surface-canvas);
+    padding: 40px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--surface-card);
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-md);
+    padding: 36px;
+    box-shadow: var(--shadow-sm);
+}
+
+.auth-card__top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    color: var(--concrete-500);
+    margin-bottom: 22px;
+}
+
+.auth-card__top-link:hover {
+    color: var(--forest-900);
+}
+
+.auth-card__header {
+    margin-bottom: 24px;
+}
+
+.auth-card__header h1 {
+    font-size: 1.65rem;
+    margin-bottom: 6px;
+}
+
+.auth-card__header p {
+    font-size: 0.9rem;
+    color: var(--concrete-500);
+}
+
+.auth-row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 0.84rem;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--concrete-700);
+}
+
+.checkbox-label input {
+    accent-color: var(--forest-900);
+    width: 16px;
+    height: 16px;
+}
+
+.auth-divider {
+    margin: 22px 0;
+    border-top: 1px solid var(--concrete-200);
+}
+
+.auth-footer-text {
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--concrete-500);
+}
+
+.auth-footer-text a {
+    color: var(--forest-900);
+    font-weight: 600;
+}
+
+.auth-footer-text a:hover {
+    text-decoration: underline;
+}
+
+/* Password Strength Meter */
+.strength-meter {
+    margin-top: 8px;
+}
+
+.strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 5px;
+}
+
+.strength-bar {
+    height: 4px;
+    border-radius: 2px;
+    background-color: var(--concrete-200);
+    transition: background-color var(--transition);
+}
+
+.strength-bar.weak {
+    background-color: var(--red-600);
+}
+
+.strength-bar.fair {
+    background-color: var(--amber-600);
+}
+
+.strength-bar.good {
+    background-color: var(--forest-700);
+}
+
+.strength-bar.strong {
+    background-color: var(--forest-900);
+}
+
+.strength-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--concrete-500);
+}
+
+/* Signup Role Guardrail List */
+.role-guardrail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.role-guardrail-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.role-guardrail-list svg {
+    width: 18px;
+    height: 18px;
+    color: #4ade80;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+@media (max-width: 960px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-panel {
+        order: 2;
+        padding: 32px 24px;
+    }
+
+    .auth-main {
+        order: 1;
+        padding: 32px 20px;
+    }
+
+    .auth-card {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 520px) {
+    .demo-grid {
+        grid-template-columns: 1fr;
+    }
+}

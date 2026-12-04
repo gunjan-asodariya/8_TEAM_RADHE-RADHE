@@ -1,0 +1,434 @@
+/* ==========================================================================
+   BUILDFLOW — CONSTRUCTION STAGES, EVIDENCE VAULT & APPROVAL CENTER
+   ========================================================================== */
+
+/* 7-Stage Horizontal Pipeline Bar */
+.stage-selector-bar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.stage-tab {
+    background-color: var(--surface-card);
+    border: 1px solid var(--concrete-200);
+    border-top: 3px solid var(--concrete-300);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.stage-tab:hover {
+    border-color: var(--forest-700);
+}
+
+.stage-tab--completed {
+    border-top-color: var(--forest-900);
+}
+
+.stage-tab--progress {
+    border-top-color: var(--amber-600);
+}
+
+.stage-tab--rejected {
+    border-top-color: var(--red-600);
+}
+
+.stage-tab.active {
+    background-color: var(--forest-900);
+    border-color: var(--forest-900);
+    border-top-color: var(--amber-600);
+    color: #ffffff;
+    box-shadow: var(--shadow-sm);
+}
+
+.stage-tab__num {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    opacity: 0.72;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stage-tab__name {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.stage-tab__pct {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    opacity: 0.85;
+}
+
+/* Stage Workspace Split */
+.stage-workspace {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Checklist Interactive Rows */
+.checklist-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.checklist-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    background-color: var(--surface-canvas);
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.checklist-row--done {
+    background-color: var(--forest-50);
+    border-color: rgba(20, 59, 43, 0.2);
+}
+
+.checklist-row__label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    flex: 1;
+    font-size: 0.88rem;
+}
+
+.checklist-row__label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--forest-900);
+    flex-shrink: 0;
+}
+
+.checklist-row--done .checklist-row__text {
+    text-decoration: line-through;
+    color: var(--concrete-500);
+}
+
+.add-check-form {
+    display: flex;
+    gap: 8px;
+}
+
+/* Construction Evidence Vault */
+.vault-upload-box {
+    border: 1.5px dashed var(--concrete-300);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-canvas);
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.vault-upload-box:hover {
+    border-color: var(--forest-800);
+    background-color: var(--forest-50);
+}
+
+.vault-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.evidence-card {
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--surface-card);
+    display: flex;
+    flex-direction: column;
+}
+
+.evidence-card__thumb {
+    height: 112px;
+    background-color: var(--surface-canvas);
+    border-bottom: 1px solid var(--concrete-200);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.evidence-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.evidence-card__file-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--forest-800);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+}
+
+.evidence-card__meta {
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.evidence-card__name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.evidence-card__sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--concrete-500);
+}
+
+.evidence-card__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-top: 1px solid var(--concrete-100);
+    background-color: var(--surface-canvas);
+}
+
+/* Stage History Mini-Timeline */
+.stage-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stage-history-item {
+    padding: 10px 12px;
+    border-left: 3px solid var(--forest-800);
+    background-color: var(--surface-canvas);
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+    font-size: 0.83rem;
+}
+
+.stage-history-item__date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--concrete-500);
+    margin-bottom: 2px;
+}
+
+/* ==========================================================================
+   APPROVAL CENTER & BOTTLENECK DETECTOR
+   ========================================================================== */
+
+.approvals-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.bottleneck-banner {
+    background-color: var(--surface-dark);
+    color: #ffffff;
+    border: 1px solid rgba(194, 109, 10, 0.5);
+    border-left: 4px solid var(--amber-600);
+    border-radius: var(--radius-md);
+    padding: 18px 22px;
+    margin-bottom: 22px;
+}
+
+.bottleneck-banner__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.bottleneck-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.bottleneck-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Multi-Level Approval Request Cards */
+.approval-cards-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.approval-card {
+    background-color: var(--surface-card);
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-xs);
+}
+
+.approval-card--bottleneck {
+    border-color: var(--amber-600);
+}
+
+.approval-card__head {
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--concrete-200);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.approval-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.approval-card__body {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Visual Horizontal Multi-Level Chain Stepper */
+.chain-stepper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.chain-node {
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    background-color: var(--surface-canvas);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+.chain-node--approved {
+    background-color: var(--forest-50);
+    border-color: rgba(20, 59, 43, 0.28);
+}
+
+.chain-node--pending {
+    background-color: var(--amber-100);
+    border-color: var(--amber-600);
+    box-shadow: 0 0 0 2px rgba(194, 109, 10, 0.12);
+}
+
+.chain-node--rejected {
+    background-color: var(--red-100);
+    border-color: var(--red-600);
+}
+
+.chain-node__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.chain-node__step {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--concrete-500);
+}
+
+.chain-node__role {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.chain-node__comment {
+    font-size: 0.79rem;
+    color: var(--concrete-700);
+    font-style: italic;
+}
+
+.approval-card__footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--concrete-200);
+    background-color: var(--surface-canvas);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1200px) {
+    .stage-selector-bar {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stage-workspace,
+    .bottleneck-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .approvals-kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .stage-selector-bar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .vault-grid,
+    .approvals-kpi-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .add-check-form {
+        flex-direction: column;
+    }
+}
