@@ -40,25 +40,34 @@
 
     function escapeHtml(str) {
         return String(str)
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"');
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     /* ------------------------------------------------------------------------
        SESSION MANAGEMENT
        ------------------------------------------------------------------------ */
     function getCurrentUser() {
-        const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
-        if (!raw) return null;
-        try {
-            const session = JSON.parse(raw);
-            const users = global.BuildFlowStore.getUsers();
-            return users.find((u) => u.id === session.userId) || null;
-        } catch {
-            return null;
+        const users = global.BuildFlowStore.getUsers();
+        const raws = [sessionStorage.getItem(SESSION_KEY), localStorage.getItem(SESSION_KEY)];
+
+        for (const raw of raws) {
+            if (!raw) continue;
+            try {
+                const session = JSON.parse(raw);
+                const user = users.find((u) => u.id === session.userId);
+                if (user) return user;
+            } catch {
+                // Remove malformed session data below.
+            }
         }
+
+        sessionStorage.removeItem(SESSION_KEY);
+        localStorage.removeItem(SESSION_KEY);
+        return null;
     }
 
     function setSession(user, rememberMe = true) {
@@ -100,7 +109,7 @@
     function authenticate(email, password, rememberMe = true) {
         const normalizedEmail = String(email).trim().toLowerCase();
         const users = global.BuildFlowStore.getUsers();
-        const matched = users.find((u) => u.email.toLowerCase() === normalizedEmail);
+        const matched = users.find((u) => String(u.email || '').toLowerCase() === normalizedEmail);
 
         if (!matched || matched.password !== password) {
             global.BuildFlowStore.appendAuditLog({
@@ -140,11 +149,28 @@
         const cleanName = String(name).trim();
         const cleanEmail = String(email).trim().toLowerCase();
         const cleanDept = String(department).trim() || 'Field Crew';
+        const cleanPassword = String(password);
+
+        if (cleanName.length < 2) {
+            return { ok: false, error: 'Enter your full name (minimum 2 characters).' };
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+            return { ok: false, error: 'Enter a valid email address.' };
+        }
+        if (cleanPassword.length < 8) {
+            return { ok: false, error: 'Password must be at least 8 characters long.' };
+        }
 
         const users = global.BuildFlowStore.getUsers();
-        if (users.some((u) => u.email.toLowerCase() === cleanEmail)) {
+        if (users.some((u) => String(u.email || '').toLowerCase() === cleanEmail)) {
             return { ok: false, error: 'An account with this email already exists.' };
         }
+
+        const numericIds = users
+            .map((u) => /^USR-(\d+)$/.exec(String(u.id || '')))
+            .filter(Boolean)
+            .map((match) => Number(match[1]));
+        const nextId = numericIds.length ? Math.max(...numericIds) + 1 : 1;
 
         const initials = cleanName
             .split(/\s+/)
@@ -154,10 +180,10 @@
 
         // Security Guardrail: Public signup NEVER grants administrative/approval roles.
         const newUser = {
-            id: `USR-${String(users.length + 1).padStart(3, '0')}`,
+            id: `USR-${String(nextId).padStart(3, '0')}`,
             name: cleanName,
             email: cleanEmail,
-            password,
+            password: cleanPassword,
             role: 'Worker',
             department: cleanDept,
             phone: 'Not provided',

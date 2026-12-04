@@ -1,0 +1,73 @@
+.payments-summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.payments-panel {
+    overflow: hidden;
+}
+
+.payments-table {
+    min-width: 860px;
+}
+
+.payments-table td {
+    vertical-align: middle;
+}
+
+.payments-table__name {
+    font-weight: 700;
+    color: var(--concrete-900);
+}
+
+.payments-table__meta {
+    display: block;
+    color: var(--concrete-500);
+    font-size: 0.75rem;
+    margin-top: 3px;
+}
+
+.payments-amount {
+    text-align: right !important;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.payments-demo-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--concrete-500);
+    font-size: 0.78rem;
+    margin-top: 14px;
+}
+
+.payments-demo-note svg {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+.payment-action {
+    white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+    .payments-summary-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .payments-summary-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .payments-panel .panel__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

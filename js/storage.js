@@ -15,6 +15,7 @@
         PERMISSIONS: 'bf_permissions',
         PERM_HISTORY: 'bf_permission_history',
         PROJECTS: 'bf_projects',
+        PAYMENTS: 'bf_payments',
         PLANS: 'bf_plans',
         APPROVALS: 'bf_approvals',
         AUDIT_LOGS: 'bf_audit_logs',
@@ -674,6 +675,61 @@
             compactTables: false
         };
 
+        const payments = [
+            {
+                id: 'PAY-1001',
+                projectId: 'PRJ-101',
+                vendor: 'Apex Ready-Mix Concrete',
+                description: 'M40 concrete supply — foundation works',
+                amount: 1850000,
+                dueDate: daysFromNow(-5),
+                status: 'Overdue',
+                method: '',
+                reference: '',
+                createdAt: hoursAgo(24 * 20),
+                paidAt: null
+            },
+            {
+                id: 'PAY-1002',
+                projectId: 'PRJ-102',
+                vendor: 'Northstar Electrical Systems',
+                description: 'Main distribution panels — milestone 2',
+                amount: 960000,
+                dueDate: daysFromNow(5),
+                status: 'Pending',
+                method: '',
+                reference: '',
+                createdAt: hoursAgo(24 * 7),
+                paidAt: null
+            },
+            {
+                id: 'PAY-1003',
+                projectId: 'PRJ-103',
+                vendor: 'Civic Steel Fabricators',
+                description: 'Structural steel fabrication — progress claim',
+                amount: 2475000,
+                dueDate: daysFromNow(14),
+                status: 'Pending',
+                method: '',
+                reference: '',
+                createdAt: hoursAgo(24 * 3),
+                paidAt: null
+            },
+            {
+                id: 'PAY-1004',
+                projectId: 'PRJ-101',
+                vendor: 'Surveyline Geomatics',
+                description: 'Site survey and setting-out services',
+                amount: 125000,
+                dueDate: daysFromNow(-12),
+                status: 'Paid',
+                method: 'Bank Transfer',
+                reference: 'DEMO-TRX-80421',
+                createdAt: hoursAgo(24 * 28),
+                paidAt: hoursAgo(24 * 10)
+            }
+        ];
+
         return {
             users,
             permissions,
@@ -690,6 +746,7 @@
                 }
             ],
             projects,
+            payments,
             plans,
             approvals,
             auditLogs,
@@ -709,7 +766,12 @@
             const raw = localStorage.getItem(key);
             if (raw === null || raw === undefined) return fallback;
             const parsed = JSON.parse(raw);
-            return parsed !== null && parsed !== undefined ? parsed : fallback;
+            if (parsed === null || parsed === undefined) return fallback;
+            if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+            if (fallback && typeof fallback === 'object' && !Array.isArray(fallback)) {
+                if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return fallback;
+            }
+            return parsed;
         } catch (err) {
             console.warn(`[BuildFlowStore] Corrupted data in "${key}", restoring fallback.`, err);
             return fallback;
@@ -736,13 +798,23 @@
     function init(forceReset = false) {
         const existingVersion = localStorage.getItem(KEYS.VERSION);
         const hasUsers = Boolean(localStorage.getItem(KEYS.USERS));
+        let usersAreValid = false;
+        if (hasUsers) {
+            try {
+                const parsedUsers = JSON.parse(localStorage.getItem(KEYS.USERS));
+                usersAreValid = Array.isArray(parsedUsers);
+            } catch {
+                usersAreValid = false;
+            }
+        }
 
-        if (forceReset || existingVersion !== SCHEMA_VERSION || !hasUsers) {
+        if (forceReset || existingVersion !== SCHEMA_VERSION || !hasUsers || !usersAreValid) {
             const seed = buildDefaultSeed();
             safeWrite(KEYS.USERS, seed.users);
             safeWrite(KEYS.PERMISSIONS, seed.permissions);
             safeWrite(KEYS.PERM_HISTORY, seed.permHistory);
             safeWrite(KEYS.PROJECTS, seed.projects);
+            safeWrite(KEYS.PAYMENTS, seed.payments);
             safeWrite(KEYS.PLANS, seed.plans);
             safeWrite(KEYS.APPROVALS, seed.approvals);
             safeWrite(KEYS.AUDIT_LOGS, seed.auditLogs);
@@ -756,6 +828,9 @@
                 localStorage.removeItem(KEYS.SESSION);
                 sessionStorage.removeItem(KEYS.SESSION);
             }
+        }
+        if (!forceReset && !localStorage.getItem(KEYS.PAYMENTS)) {
+            safeWrite(KEYS.PAYMENTS, buildDefaultSeed().payments);
         }
     }
 
@@ -850,6 +925,8 @@
         savePermissions: (perms) => safeWrite(KEYS.PERMISSIONS, perms),
         getProjects: () => safeRead(KEYS.PROJECTS, []),
         saveProjects: (projects) => safeWrite(KEYS.PROJECTS, projects),
+        getPayments: () => safeRead(KEYS.PAYMENTS, []),
+        savePayments: (payments) => safeWrite(KEYS.PAYMENTS, payments),
         getPlans: () => safeRead(KEYS.PLANS, []),
         savePlans: (plans) => safeWrite(KEYS.PLANS, plans),
         getApprovals: () => safeRead(KEYS.APPROVALS, []),

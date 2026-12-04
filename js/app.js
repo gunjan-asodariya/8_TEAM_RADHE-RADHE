@@ -15,6 +15,7 @@
             items: [
                 { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: 'layout-dashboard', perm: 'view' },
                 { id: 'projects', label: 'Projects', href: 'projects.html', icon: 'building-2', perm: 'view' },
+                { id: 'payments', label: 'Payments', href: 'payments.html', icon: 'wallet-cards', perm: 'view' },
                 { id: 'plans', label: 'Construction Plans', href: 'plans.html', icon: 'file-diff', perm: 'view' },
                 { id: 'stages', label: 'Construction Stages', href: 'stages.html', icon: 'layers', perm: 'view' },
                 { id: 'approvals', label: 'Approval Center', href: 'approvals.html', icon: 'git-pull-request', perm: 'view', badgeKey: 'approvals' }
@@ -52,10 +53,11 @@
 
     function escapeHtml(str) {
         return String(str || '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"');
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     function formatDate(isoOrDate) {
@@ -359,7 +361,10 @@
        ------------------------------------------------------------------------ */
     function exportCSV(filename, headers, rows) {
         const escapeCell = (val) => {
-            const s = String(val ?? '');
+            let s = String(val ?? '');
+            if (/^[=+\-@]/.test(s) || /^\t/.test(s) || /^\r/.test(s)) {
+                s = `'${s}`;
+            }
             if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
             return s;
         };

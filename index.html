@@ -40,6 +40,7 @@
                 <a href="#overview">Overview</a>
                 <a href="#rbac">Role Access</a>
                 <a href="#workflow">Workflow</a>
+                <a href="#field-tools">Site Tools</a>
                 <a href="#features">Capabilities</a>
                 <a href="#analytics">Analytics</a>
                 <a href="#security">Security</a>
@@ -73,6 +74,7 @@
                 <a href="#overview">Project Overview</a>
                 <a href="#rbac">Role-Based Access</a>
                 <a href="#workflow">7-Stage Workflow</a>
+                <a href="#field-tools">Site Planning Tools</a>
                 <a href="#features">Platform Capabilities</a>
                 <a href="#analytics">Live Analytics</a>
                 <a href="#security">Security & Audit Ledger</a>
@@ -231,6 +233,86 @@
 
                 <div class="workflow-stepper" id="workflowStepper"></div>
                 <div class="workflow-panel" id="workflowPanel"></div>
+            </div>
+        </section>
+
+        <!-- Practical Site Planning Calculators -->
+        <section class="section section--paper" id="field-tools">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Field Planning Lab</span>
+                    <h2 class="section__title">Make the next site decision with useful numbers.</h2>
+                    <p class="section__desc">
+                        Estimate a concrete pour order and understand the direct cost of schedule slippage. These
+                        browser-only planning tools do not replace engineer approval, supplier quotes, or contract terms.
+                    </p>
+                </div>
+
+                <div class="field-tools-grid">
+                    <article class="field-tool-card">
+                        <div class="field-tool-card__heading">
+                            <span class="info-card__icon"><i data-lucide="blocks"></i></span>
+                            <div>
+                                <span class="field-tool-card__tag">Material planning</span>
+                                <h3>Concrete Pour Estimator</h3>
+                            </div>
+                        </div>
+                        <form id="concreteEstimatorForm" class="field-tool-form">
+                            <div class="field-tool-inputs">
+                                <label class="field-tool-field" for="pourLength">Pour length <span>(m)</span>
+                                    <input id="pourLength" type="number" min="0.01" max="100000" step="any" value="24" required />
+                                </label>
+                                <label class="field-tool-field" for="pourWidth">Pour width <span>(m)</span>
+                                    <input id="pourWidth" type="number" min="0.01" max="100000" step="any" value="18" required />
+                                </label>
+                                <label class="field-tool-field" for="pourDepth">Slab thickness <span>(cm)</span>
+                                    <input id="pourDepth" type="number" min="0.1" max="10000" step="any" value="18" required />
+                                </label>
+                                <label class="field-tool-field" for="pourWaste">Waste allowance <span>(%)</span>
+                                    <input id="pourWaste" type="number" min="0" max="100" step="any" value="5" required />
+                                </label>
+                                <label class="field-tool-field field-tool-field--wide" for="truckCapacity">Mixer truck capacity <span>(m³)</span>
+                                    <input id="truckCapacity" type="number" min="0.1" max="100" step="any" value="6" required />
+                                </label>
+                            </div>
+                            <button class="btn btn-primary btn-sm" type="submit"><i data-lucide="calculator"></i> Estimate pour</button>
+                        </form>
+                        <div class="field-tool-result" id="concreteEstimate" aria-live="polite">
+                            <div><span class="field-tool-result__label">Order volume</span><strong id="concreteVolume">—</strong></div>
+                            <div><span class="field-tool-result__label">Truckloads</span><strong id="concreteTrucks">—</strong></div>
+                            <p id="concreteEstimateNote">Includes your selected waste allowance.</p>
+                        </div>
+                    </article>
+
+                    <article class="field-tool-card">
+                        <div class="field-tool-card__heading">
+                            <span class="info-card__icon info-card__icon--amber"><i data-lucide="calendar-range"></i></span>
+                            <div>
+                                <span class="field-tool-card__tag">Schedule risk</span>
+                                <h3>Delay Cost Estimator</h3>
+                            </div>
+                        </div>
+                        <form id="delayEstimatorForm" class="field-tool-form">
+                            <div class="field-tool-inputs">
+                                <label class="field-tool-field" for="delayDays">Expected delay <span>(days)</span>
+                                    <input id="delayDays" type="number" min="0" max="3650" step="1" value="5" required />
+                                </label>
+                                <label class="field-tool-field" for="dailySiteCost">Daily site overhead <span>(INR/day)</span>
+                                    <input id="dailySiteCost" type="number" min="0" max="1000000000" step="any" value="18000" required />
+                                </label>
+                                <label class="field-tool-field field-tool-field--wide" for="contractBudget">Contract budget <span>(INR)</span>
+                                    <input id="contractBudget" type="number" min="0.01" max="1000000000000" step="any" value="48500000" required />
+                                </label>
+                            </div>
+                            <button class="btn btn-primary btn-sm" type="submit"><i data-lucide="calculator"></i> Estimate exposure</button>
+                        </form>
+                        <div class="field-tool-result field-tool-result--amber" id="delayEstimate" aria-live="polite">
+                            <div><span class="field-tool-result__label">Direct exposure</span><strong id="delayCost">—</strong></div>
+                            <div><span class="field-tool-result__label">Of contract budget</span><strong id="delayBudgetShare">—</strong></div>
+                            <p id="delayEstimateNote">Uses only the daily overhead entered above.</p>
+                        </div>
+                    </article>
+                </div>
             </div>
         </section>
 

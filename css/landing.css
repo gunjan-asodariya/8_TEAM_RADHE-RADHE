@@ -564,6 +564,143 @@
     gap: 12px;
 }
 
+/* Field Planning Calculators */
+.field-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.field-tool-card {
+    min-width: 0;
+    padding: 24px;
+    background: var(--surface-card);
+    border: 1px solid var(--concrete-200);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-xs);
+}
+
+.field-tool-card__heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.field-tool-card__heading h3 {
+    font-size: 1.12rem;
+    margin-top: 2px;
+}
+
+.field-tool-card__tag {
+    color: var(--concrete-500);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.field-tool-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.field-tool-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.field-tool-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--concrete-700);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.field-tool-field span {
+    color: var(--concrete-500);
+    font-weight: 400;
+}
+
+.field-tool-field input {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 1px solid var(--concrete-300);
+    border-radius: var(--radius-xs);
+    background: var(--surface-canvas);
+    color: var(--concrete-900);
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+}
+
+.field-tool-field--wide {
+    grid-column: 1 / -1;
+}
+
+.field-tool-result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px;
+    border: 1px solid rgba(20, 59, 43, 0.2);
+    border-radius: var(--radius-sm);
+    background: var(--forest-50);
+}
+
+.field-tool-result--amber {
+    border-color: var(--amber-200);
+    background: var(--amber-100);
+}
+
+.field-tool-result--invalid {
+    border-color: var(--red-200);
+    background: var(--red-100);
+}
+
+.field-tool-result > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.field-tool-result__label {
+    color: var(--concrete-500);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.field-tool-result strong {
+    color: var(--forest-900);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.field-tool-result--amber strong {
+    color: var(--amber-700);
+}
+
+.field-tool-result--invalid strong {
+    color: var(--red-700);
+}
+
+.field-tool-result p {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    border-top: 1px solid rgba(20, 59, 43, 0.14);
+    color: var(--concrete-500);
+    font-size: 0.75rem;
+}
+
 /* Feature Showcase Grid */
 .feature-matrix {
     display: grid;
@@ -828,7 +965,8 @@
     .hero__grid,
     .analytics-grid,
     .security-grid,
-    .workflow-panel {
+    .workflow-panel,
+    .field-tools-grid {
         grid-template-columns: 1fr;
     }
 
@@ -899,8 +1037,29 @@
         border-bottom: 1px solid var(--concrete-200);
     }
 
+    .field-tool-card {
+        padding: 18px;
+    }
+
+    .field-tool-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .field-tool-field--wide {
+        grid-column: auto;
+    }
+
     .cta-band__inner {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .cta-band__actions {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .cta-band__actions .btn {
+        max-width: 100%;
     }
 }

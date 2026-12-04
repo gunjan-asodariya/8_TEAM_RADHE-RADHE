@@ -18,10 +18,11 @@
 
     function esc(str) {
         return String(str || '')
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"');
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     /* ------------------------------------------------------------------------
@@ -137,7 +138,7 @@
     /* ------------------------------------------------------------------------
        PUBLIC CHART RENDERERS
        ------------------------------------------------------------------------ */
-    function rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63(canvasId, projects) {
+    function renderProjectProgressChart(canvasId, projects) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
 
@@ -274,7 +275,8 @@
     }
 
     global.BuildFlowCharts = {
-        rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63,
+        renderProjectProgressChart,
+        rpZEAWYtiB6bJ16NuLbGCc6CZ6jJdKfb63: renderProjectProgressChart,
         renderStageStatusChart
     };
 })(window);

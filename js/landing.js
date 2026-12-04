@@ -401,6 +401,106 @@
         }
     }
 
+    function initFieldTools() {
+        const concreteForm = document.getElementById('concreteEstimatorForm');
+        const delayForm = document.getElementById('delayEstimatorForm');
+        if (!concreteForm || !delayForm) return;
+
+        const currency = new Intl.NumberFormat('en-IN', {
+            style: 'currency',
+            currency: 'INR',
+            maximumFractionDigits: 0
+        });
+        const volume = (value) => `${value.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })} m³`;
+
+        function calculateConcrete() {
+            const length = document.getElementById('pourLength').valueAsNumber;
+            const width = document.getElementById('pourWidth').valueAsNumber;
+            const depth = document.getElementById('pourDepth').valueAsNumber;
+            const waste = document.getElementById('pourWaste').valueAsNumber;
+            const truckCapacity = document.getElementById('truckCapacity').valueAsNumber;
+            const result = document.getElementById('concreteEstimate');
+            const volumeOutput = document.getElementById('concreteVolume');
+            const trucksOutput = document.getElementById('concreteTrucks');
+            const note = document.getElementById('concreteEstimateNote');
+
+            if (!concreteForm.checkValidity()
+                || ![length, width, depth, waste, truckCapacity].every(Number.isFinite)) {
+                volumeOutput.textContent = '—';
+                trucksOutput.textContent = '—';
+                note.textContent = 'Enter valid dimensions, waste allowance, and truck capacity.';
+                result.classList.add('field-tool-result--invalid');
+                return;
+            }
+
+            const baseVolume = length * width * (depth / 100);
+            const orderVolume = baseVolume * (1 + waste / 100);
+            if (!Number.isFinite(orderVolume) || orderVolume <= 0) {
+                volumeOutput.textContent = '—';
+                trucksOutput.textContent = '—';
+                note.textContent = 'These dimensions are too large to calculate safely.';
+                result.classList.add('field-tool-result--invalid');
+                return;
+            }
+
+            volumeOutput.textContent = volume(orderVolume);
+            const truckloads = Math.ceil(orderVolume / truckCapacity);
+            trucksOutput.textContent = `${truckloads} ${truckloads === 1 ? 'load' : 'loads'}`;
+            note.textContent = `Base ${volume(baseVolume)} plus ${waste}% waste allowance.`;
+            result.classList.remove('field-tool-result--invalid');
+        }
+
+        function calculateDelay() {
+            const days = document.getElementById('delayDays').valueAsNumber;
+            const dailyCost = document.getElementById('dailySiteCost').valueAsNumber;
+            const budget = document.getElementById('contractBudget').valueAsNumber;
+            const result = document.getElementById('delayEstimate');
+            const costOutput = document.getElementById('delayCost');
+            const shareOutput = document.getElementById('delayBudgetShare');
+            const note = document.getElementById('delayEstimateNote');
+
+            if (!delayForm.checkValidity()
+                || ![days, dailyCost, budget].every(Number.isFinite)) {
+                costOutput.textContent = '—';
+                shareOutput.textContent = '—';
+                note.textContent = 'Enter a valid delay, daily overhead, and contract budget.';
+                result.classList.add('field-tool-result--invalid');
+                return;
+            }
+
+            const exposure = days * dailyCost;
+            const budgetShare = (exposure / budget) * 100;
+            if (!Number.isFinite(exposure) || !Number.isFinite(budgetShare)) {
+                costOutput.textContent = '—';
+                shareOutput.textContent = '—';
+                note.textContent = 'These values are too large to calculate safely.';
+                result.classList.add('field-tool-result--invalid');
+                return;
+            }
+
+            costOutput.textContent = currency.format(exposure);
+            shareOutput.textContent = `${budgetShare.toFixed(2)}%`;
+            note.textContent = `${days} days × ${currency.format(dailyCost)} daily overhead; excludes contractual penalties and indirect costs.`;
+            result.classList.remove('field-tool-result--invalid');
+        }
+
+        concreteForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            calculateConcrete();
+        });
+        concreteForm.addEventListener('input', calculateConcrete);
+        delayForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            calculateDelay();
+        });
+        delayForm.addEventListener('input', calculateDelay);
+        calculateConcrete();
+        calculateDelay();
+    }
+
     function initAuditPreview() {
         const container = document.getElementById('landingAuditRows');
         if (!container) return;
@@ -437,6 +537,7 @@
         initRoleExplorer();
         initWorkflowExplorer();
         initAnalyticsPreview();
+        initFieldTools();
         initAuditPreview();
         bindResetDemoBtn();
         if (window.lucide) window.lucide.createIcons();
