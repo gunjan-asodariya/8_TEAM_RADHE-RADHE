@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects Portfolio — BUILDFLOW Construction Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="app-shell" id="appShell">
+        <aside class="app-sidebar" id="appSidebar"></aside>
+
+        <div class="app-main">
+            <header class="app-topbar" id="appTopbar"></header>
+
+            <main class="app-content">
+                <!-- Live Portfolio Summary KPIs -->
+                <section class="project-summary-strip" id="projectSummaryStrip"></section>
+
+                <!-- Search, Filters, View Switcher & Actions -->
+                <section class="toolbar">
+                    <div class="toolbar__group">
+                        <div class="search-box">
+                            <i data-lucide="search"></i>
+                            <input type="search" id="projectSearchInput"
+                                placeholder="Search name, code, client, city..." aria-label="Search projects" />
+                        </div>
+
+                        <select id="projectStatusFilter" class="select-sm" aria-label="Filter by status">
+                            <option value="ALL">All Statuses</option>
+                            <option value="Planning">Planning</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="At Risk">At Risk</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+
+                        <select id="projectHealthFilter" class="select-sm" aria-label="Filter by health score">
+                            <option value="ALL">All Health Scores</option>
+                            <option value="healthy">Healthy (80-100)</option>
+                            <option value="watch">Monitor (60-79)</option>
+                            <option value="critical">Critical (&lt;60)</option>
+                        </select>
+                    </div>
+
+                    <div class="toolbar__group">
+                        <div class="view-toggle" role="group" aria-label="Switch layout view">
+                            <button type="button" class="view-toggle__btn active" data-view-mode="grid">
+                                <i data-lucide="layout-grid"></i> Cards
+                            </button>
+                            <button type="button" class="view-toggle__btn" data-view-mode="table">
+                                <i data-lucide="table-2"></i> Table
+                            </button>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary btn-sm" id="exportProjectsCsvBtn">
+                            <i data-lucide="download"></i> Export CSV
+                        </button>
+
+                        <button type="button" class="btn btn-primary btn-sm" id="createProjectBtn">
+                            <i data-lucide="plus"></i> New Project
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Dynamic Projects Grid / Table Container -->
+                <section id="projectsContainer"></section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/permissions.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+
+</html>

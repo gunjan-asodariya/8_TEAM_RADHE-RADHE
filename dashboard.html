@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — BUILDFLOW Construction Project Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <div class="app-shell" id="appShell">
+        <!-- Shared Sidebar injected by js/app.js -->
+        <aside class="app-sidebar" id="appSidebar"></aside>
+
+        <div class="app-main">
+            <!-- Shared Topbar injected by js/app.js -->
+            <header class="app-topbar" id="appTopbar"></header>
+
+            <main class="app-content">
+                <!-- Personalized Role Welcome Banner -->
+                <section class="welcome-banner" id="dashboardWelcome"></section>
+
+                <!-- Active Temporary Pass / Emergency Override Alerts -->
+                <div class="active-override-strip" id="activeOverrideBanner"></div>
+
+                <!-- Dynamic Portfolio KPI Row -->
+                <section class="kpi-grid" id="dashboardKpiGrid" aria-label="Key Portfolio Indicators"></section>
+
+                <!-- Charts Row -->
+                <section class="dashboard-grid">
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Construction Progress &amp; Health Index</h3>
+                                <p class="panel__subtitle">Live stage completion percentage vs. calculated project
+                                    health</p>
+                            </div>
+                            <span class="badge badge-forest">Live Data</span>
+                        </div>
+                        <div class="panel__body">
+                            <div class="chart-box">
+                                <canvas id="dashProgressChart"></canvas>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">7-Stage Execution Breakdown</h3>
+                                <p class="panel__subtitle">Distribution across all active construction phases</p>
+                            </div>
+                        </div>
+                        <div class="panel__body">
+                            <div class="chart-box">
+                                <canvas id="dashStageChart"></canvas>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Project Health & Multi-Level Approval Pipeline -->
+                <section class="dashboard-grid dashboard-grid--equal">
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Project Health Indicators</h3>
+                                <p class="panel__subtitle">Weighted by progress, overdue milestones, rejections &amp;
+                                    approvals</p>
+                            </div>
+                            <a href="projects.html" class="btn btn-secondary btn-sm">All Projects</a>
+                        </div>
+                        <div class="panel__body">
+                            <div class="stack-list" id="dashboardHealthList"></div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Approval Pipeline &amp; Bottlenecks</h3>
+                                <p class="panel__subtitle">Sequential sign-off queues exceeding SLA trigger warnings</p>
+                            </div>
+                            <a href="approvals.html" class="btn btn-secondary btn-sm">Open Center</a>
+                        </div>
+                        <div class="panel__body">
+                            <div class="stack-list" id="dashboardApprovalPipeline"></div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Interactive Live Permission Explainer Tester -->
+                <section class="panel" style="margin-bottom:20px;">
+                    <div class="panel__header">
+                        <div>
+                            <h3 class="panel__title">Live Permission Explainer Sandbox</h3>
+                            <p class="panel__subtitle">Test how BUILDFLOW evaluates and audits actions for your
+                                currently active role (switch roles in the top bar to compare)</p>
+                        </div>
+                        <span class="badge badge-amber">Interactive RBAC Check</span>
+                    </div>
+                    <div class="panel__body">
+                        <div class="explainer-tester">
+                            <button type="button" class="btn btn-secondary btn-sm" data-test-perm="create"
+                                data-test-label="Create New Project" data-test-resource="Portfolio Registry">
+                                <i data-lucide="plus-circle"></i> Test: Create Project
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-test-perm="approve"
+                                data-test-label="Approve Critical Blueprint v2.2" data-test-resource="PLN-201">
+                                <i data-lucide="check-circle"></i> Test: Approve Plan
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-test-perm="delete"
+                                data-test-label="Delete Project Record"
+                                data-test-resource="PRJ-103 (Greenline Hospital)">
+                                <i data-lucide="trash-2"></i> Test: Delete Project
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-test-perm="manage_permissions"
+                                data-test-label="Modify RBAC Permission Matrix" data-test-resource="Role Policy Engine">
+                                <i data-lucide="key-round"></i> Test: Manage Permissions
+                            </button>
+                            <button type="button" class="btn btn-secondary btn-sm" data-test-perm="view_audit_logs"
+                                data-test-label="Inspect Security Audit Ledger" data-test-resource="Audit Log Stream">
+                                <i data-lucide="scroll-text"></i> Test: View Audit Logs
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Security Alerts, Recent Activity & Team Overview -->
+                <section class="dashboard-grid dashboard-grid--three">
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Security Alerts &amp; Bottlenecks</h3>
+                                <p class="panel__subtitle">Conflict radar &amp; refused actions</p>
+                            </div>
+                            <a href="security.html" class="btn btn-ghost btn-sm">Inspect</a>
+                        </div>
+                        <div class="panel__body" id="dashboardSecurityAlerts"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Recent Workspace Activity</h3>
+                                <p class="panel__subtitle">Live stream from Audit Logs</p>
+                            </div>
+                            <a href="audit-logs.html" class="btn btn-ghost btn-sm">Ledger</a>
+                        </div>
+                        <div class="panel__body" id="dashboardRecentActivity"></div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel__header">
+                            <div>
+                                <h3 class="panel__title">Team Overview</h3>
+                                <p class="panel__subtitle">Active workspace personnel</p>
+                            </div>
+                            <a href="team.html" class="btn btn-ghost btn-sm">Directory</a>
+                        </div>
+                        <div class="panel__body" id="dashboardTeamOverview"></div>
+                    </article>
+                </section>
+
+                <!-- Client-Side Security Notice Footer -->
+                <div class="notice-box notice-box--amber" style="margin-top:20px;">
+                    <i data-lucide="shield-alert"></i>
+                    <div>
+                        <strong>Frontend Hackathon Demonstration:</strong> BUILDFLOW enforces role permissions and audit
+                        logging in browser LocalStorage for interactive evaluation. Client-side authorization is not
+                        production security and can be bypassed via browser DevTools.
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/permissions.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

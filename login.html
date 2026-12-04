@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — BUILDFLOW Construction Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <div class="auth-layout">
+        <!-- Left Architectural Brand & Demo Role Switcher Panel -->
+        <aside class="auth-panel">
+            <a href="index.html" class="brand-mark brand-mark--light">
+                <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <rect width="36" height="36" rx="4" fill="#1C4E39" />
+                    <path
+                        d="M8 26V10H18.5C21.5376 10 24 12.0147 24 14.5C24 16.05 23.02 17.42 21.55 18.18C23.52 18.88 24.8 20.55 24.8 22.5C24.8 24.9853 22.3376 26 19.3 26H8Z"
+                        stroke="#F6F5F1" stroke-width="2.2" />
+                    <path d="M8 18H20.5" stroke="#F6F5F1" stroke-width="2.2" />
+                    <rect x="26.5" y="10" width="3.5" height="16" fill="#C26D0A" />
+                </svg>
+                <div class="brand-mark__text">
+                    <span class="brand-mark__name">BUILDFLOW</span>
+                    <span class="brand-mark__sub">Construction OS</span>
+                </div>
+            </a>
+
+            <div class="auth-panel__body">
+                <span class="eyebrow" style="color:#f9d9a7;">Role-Based Access Gateway</span>
+                <h2 class="auth-panel__title">Plan Smarter. Build Better. Manage Everything.</h2>
+                <p class="auth-panel__desc">
+                    Select any of the six pre-seeded construction roles below to auto-fill credentials and inspect
+                    role-specific dashboards, approval authority, and permission boundaries.
+                </p>
+
+                <div class="demo-accounts-box">
+                    <div class="demo-accounts-box__head">
+                        <span>Quick-Fill Demo Accounts</span>
+                        <span>Pass: Password@123</span>
+                    </div>
+                    <div class="demo-grid" id="demoRoleGrid"></div>
+                </div>
+            </div>
+
+            <div class="auth-security-note">
+                <i data-lucide="shield-alert"></i>
+                <div>
+                    <strong>Frontend Demo Notice:</strong> Authentication and RBAC checks run in browser LocalStorage
+                    for demonstration purposes. Client-side access control is not production-grade security and can be
+                    bypassed via browser dev tools.
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Sign-In Form -->
+        <main class="auth-main">
+            <div class="auth-card">
+                <a href="index.html" class="auth-card__top-link">
+                    <i data-lucide="arrow-left" style="width:15px;height:15px;"></i>
+                    Back to Overview
+                </a>
+
+                <div class="auth-card__header">
+                    <h1>Sign in to BUILDFLOW</h1>
+                    <p>Enter your workspace credentials or click a demo role card.</p>
+                </div>
+
+                <div class="notice-box notice-box--red" id="authErrorBanner" style="display:none;margin-bottom:18px;">
+                    <i data-lucide="alert-circle"></i>
+                    <span></span>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Work Email</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="owner@buildflow.demo"
+                            autocomplete="email" required />
+                        <span class="form-error" id="loginEmailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="loginPassword" class="form-control"
+                                placeholder="Enter your password" autocomplete="current-password" required />
+                            <button type="button" class="input-action-btn" data-toggle-password="loginPassword"
+                                aria-label="Show password">
+                                <i data-lucide="eye"></i>
+                            </button>
+                        </div>
+                        <span class="form-error" id="loginPasswordError"></span>
+                    </div>
+
+                    <div class="auth-row-between">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe" checked />
+                            <span>Persist session in browser</span>
+                        </label>
+                        <span class="mono" style="font-size:0.74rem;color:var(--concrete-500);">Audit Logged</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i data-lucide="log-in"></i>
+                        Sign In to Workspace
+                    </button>
+                </form>
+
+                <div class="auth-divider"></div>
+
+                <p class="auth-footer-text">
+                    New field crew member? <a href="signup.html">Create a standard account</a>
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

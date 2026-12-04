@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BUILDFLOW — Construction Project Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <!-- Sticky Navigation -->
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="index.html" class="brand-mark" aria-label="BUILDFLOW Home">
+                <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true">
+                    <rect width="36" height="36" rx="4" fill="#143B2B" />
+                    <path
+                        d="M8 26V10H18.5C21.5376 10 24 12.0147 24 14.5C24 16.05 23.02 17.42 21.55 18.18C23.52 18.88 24.8 20.55 24.8 22.5C24.8 24.9853 22.3376 26 19.3 26H8Z"
+                        stroke="#F6F5F1" stroke-width="2.2" />
+                    <path d="M8 18H20.5" stroke="#F6F5F1" stroke-width="2.2" />
+                    <rect x="26.5" y="10" width="3.5" height="16" fill="#C26D0A" />
+                </svg>
+                <div class="brand-mark__text">
+                    <span class="brand-mark__name">BUILDFLOW</span>
+                    <span class="brand-mark__sub">Construction OS</span>
+                </div>
+            </a>
+
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="#overview">Overview</a>
+                <a href="#rbac">Role Access</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#features">Capabilities</a>
+                <a href="#analytics">Analytics</a>
+                <a href="#security">Security</a>
+            </nav>
+
+            <div class="site-header__actions" id="headerAuthActions">
+                <a href="login.html" class="btn btn-ghost btn-sm">Sign In</a>
+                <a href="signup.html" class="btn btn-primary btn-sm">
+                    <span>Create Account</span>
+                    <i data-lucide="arrow-right"></i>
+                </a>
+            </div>
+
+            <button type="button" class="mobile-menu-btn" id="openMobileMenu" aria-label="Open menu">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Slide-Out Navigation -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" id="mobileBackdrop"></div>
+        <div class="mobile-drawer__panel">
+            <div class="mobile-drawer__header">
+                <span class="brand-mark__name">BUILDFLOW</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="closeMobileMenu" aria-label="Close menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="mobile-drawer__links">
+                <a href="#overview">Project Overview</a>
+                <a href="#rbac">Role-Based Access</a>
+                <a href="#workflow">7-Stage Workflow</a>
+                <a href="#features">Platform Capabilities</a>
+                <a href="#analytics">Live Analytics</a>
+                <a href="#security">Security & Audit Ledger</a>
+            </div>
+            <div class="mobile-drawer__cta">
+                <a href="login.html" class="btn btn-secondary btn-block">Sign In / Demo Roles</a>
+                <a href="signup.html" class="btn btn-primary btn-block">Create Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero blueprint-surface">
+            <div class="container hero__grid">
+                <div>
+                    <span class="eyebrow">Construction Project Management System</span>
+                    <h1 class="hero__title">BUILDFLOW</h1>
+                    <p class="hero__tagline">"Plan Smarter. Build Better. Manage Everything."</p>
+                    <p class="hero__lead">
+                        One connected platform to manage construction projects, control access, track progress and
+                        approve every critical decision.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="login.html" class="btn btn-primary btn-lg">
+                            <i data-lucide="shield-check"></i>
+                            Launch Role Demo
+                        </a>
+                        <a href="#workflow" class="btn btn-secondary btn-lg">
+                            <i data-lucide="layers"></i>
+                            Inspect 7-Stage Pipeline
+                        </a>
+                    </div>
+
+                    <div class="hero__specs">
+                        <div>
+                            <div class="spec-item__value" id="heroMetricProjects">04</div>
+                            <div class="spec-item__label">Seeded Projects</div>
+                        </div>
+                        <div>
+                            <div class="spec-item__value" id="heroMetricProgress">64%</div>
+                            <div class="spec-item__label">Portfolio Completion</div>
+                        </div>
+                        <div>
+                            <div class="spec-item__value" id="heroMetricApprovals">03</div>
+                            <div class="spec-item__label">Active Approval Chains</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__visual">
+                    <div class="hero-frame">
+                        <div class="hero-frame__bar">
+                            <span>LIVE SITE TELEMETRY // <strong id="heroFeaturedCode">BF-MCT-26</strong></span>
+                            <span style="color:#4ade80;">● RBAC ENFORCED</span>
+                        </div>
+                        <div class="hero-frame__photo">
+                            <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80"
+                                alt="High-rise steel and concrete construction site with tower cranes"
+                                loading="eager" />
+                            <div class="hero-frame__photo-overlay">
+                                <span class="badge badge-amber" style="align-self:flex-start;margin-bottom:8px;">Stage
+                                    04: Electrical Clearance</span>
+                                <h2 id="heroFeaturedName" style="color:#ffffff;font-size:1.35rem;">Meridian Commercial
+                                    Tower</h2>
+                                <span style="font-size:0.84rem;color:rgba(255,255,255,0.8);">Multi-level structural
+                                    revision approval active • 6 roles synced</span>
+                            </div>
+                        </div>
+                        <div class="hero-frame__meta">
+                            <div class="hero-frame__cell">
+                                <div class="hero-frame__cell-label">Health Index</div>
+                                <div class="hero-frame__cell-val" id="heroFeaturedHealth">81/100</div>
+                            </div>
+                            <div class="hero-frame__cell">
+                                <div class="hero-frame__cell-label">Active Roles</div>
+                                <div class="hero-frame__cell-val">6 Tiers</div>
+                            </div>
+                            <div class="hero-frame__cell">
+                                <div class="hero-frame__cell-label">Audit Ledger</div>
+                                <div class="hero-frame__cell-val">100% Logged</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Management Overview -->
+        <section class="section section--paper" id="overview">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Operational Control</span>
+                    <h2 class="section__title">Built for structural accountability from excavation to handover.</h2>
+                    <p class="section__desc">
+                        Replace fragmented spreadsheets and untracked site sign-offs with a single source of truth
+                        linking blueprints, stages, approvals, and governance policies.
+                    </p>
+                </div>
+
+                <div class="overview-grid">
+                    <article class="info-card">
+                        <div class="info-card__icon"><i data-lucide="building-2"></i></div>
+                        <h3>Centralized Project Portfolios</h3>
+                        <p>Track budgets, schedules, assigned field crews, and automatically computed Project Health
+                            Scores across active commercial and civic sites.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card__icon info-card__icon--amber"><i data-lucide="file-diff"></i></div>
+                        <h3>Versioned Blueprint Revisions</h3>
+                        <p>Maintain full plan revision histories showing who authored every structural or MEP change,
+                            protected by sequential multi-level approval chains.</p>
+                    </article>
+
+                    <article class="info-card">
+                        <div class="info-card__icon"><i data-lucide="clipboard-check"></i></div>
+                        <h3>Evidence-Backed Stage Gates</h3>
+                        <p>Enforce checklists and document/photo uploads in the Construction Evidence Vault before any
+                            stage advances to final inspection.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Role-Based Access Interactive Explorer -->
+        <section class="section" id="rbac">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Role-Based Access Control</span>
+                    <h2 class="section__title">Six specialized construction roles. Zero ambiguity.</h2>
+                    <p class="section__desc">
+                        Select any role below to inspect its live permissions from the BUILDFLOW RBAC matrix and see how
+                        the workspace adapts to each responsibility.
+                    </p>
+                </div>
+
+                <div class="rbac-explorer">
+                    <div class="rbac-tabs" id="rbacTabs" role="tablist" aria-label="Construction Roles"></div>
+                    <div class="rbac-detail" id="rbacDetail" role="tabpanel"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Construction Workflow Visualization -->
+        <section class="section section--paper" id="workflow">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Construction Lifecycle</span>
+                    <h2 class="section__title">Seven structured execution stages with mandatory clearance gates.</h2>
+                    <p class="section__desc">
+                        Click any phase in the pipeline to review standard inspection checklists, responsible leads, and
+                        required sign-off gates.
+                    </p>
+                </div>
+
+                <div class="workflow-stepper" id="workflowStepper"></div>
+                <div class="workflow-panel" id="workflowPanel"></div>
+            </div>
+        </section>
+
+        <!-- Advanced Feature Showcase -->
+        <section class="section" id="features">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Enterprise Governance Modules</span>
+                    <h2 class="section__title">Real operational intelligence—not static mockups.</h2>
+                    <p class="section__desc">
+                        Every workflow runs live in your browser with LocalStorage persistence, instant permission
+                        verification, and downloadable CSV reporting.
+                    </p>
+                </div>
+
+                <div class="feature-matrix">
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Governance 01</span>
+                        <h3>Permission Explainer</h3>
+                        <p>Every allowed or blocked action displays who requested it, which permission was evaluated,
+                            and the exact policy rationale.</p>
+                    </div>
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Governance 02</span>
+                        <h3>What-If Permission Simulator</h3>
+                        <p>Preview how granting or revoking permissions affects any user's available actions before
+                            modifying live role policies.</p>
+                    </div>
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Governance 03</span>
+                        <h3>Temporary Access Passes</h3>
+                        <p>Issue time-boxed elevated permissions with mandatory reasons and automatic expiration
+                            tracking.</p>
+                    </div>
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Operations 04</span>
+                        <h3>Approval Bottleneck Detector</h3>
+                        <p>Automatically flags delayed plan revisions and stage clearances exceeding SLA thresholds,
+                            pinpointing the waiting approver.</p>
+                    </div>
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Operations 05</span>
+                        <h3>Digital Site Handover</h3>
+                        <p>Transfer active site supervision cleanly with pending tasks, safety notes, and digital
+                            acknowledgement records.</p>
+                    </div>
+                    <div class="feature-cell">
+                        <span class="feature-cell__tag">Security 06</span>
+                        <h3>Conflict Radar & Emergency Protocol</h3>
+                        <p>Detects over-privileged role configurations and logs time-limited emergency overrides
+                            directly to the Security Incident Timeline.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Analytics Preview -->
+        <section class="section section--paper" id="analytics">
+            <div class="container">
+                <div class="section__header">
+                    <span class="eyebrow">Real-Time Portfolio Metrics</span>
+                    <h2 class="section__title">Calculated directly from live project records.</h2>
+                    <p class="section__desc">
+                        Health scores combine stage completion, overdue milestones, pending approvals, and structural
+                        rejections in real time.
+                    </p>
+                </div>
+
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <div class="chart-card__head">
+                            <div>
+                                <h3 style="font-size:1.05rem;">Stage Progress vs. Project Health Index</h3>
+                                <span class="mono" style="font-size:0.74rem;color:var(--concrete-500);">Source:
+                                    LocalStorage Active Portfolio</span>
+                            </div>
+                            <span class="badge badge-forest">Chart.js Live</span>
+                        </div>
+                        <div class="chart-canvas-wrap">
+                            <canvas id="landingProgressChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-card__head">
+                            <h3 style="font-size:1.05rem;">Live Project Health Ledger</h3>
+                            <span class="mono" style="font-size:0.74rem;color:var(--concrete-500);">Auto-Computed</span>
+                        </div>
+                        <div class="health-feed" id="landingHealthFeed"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Transparency Section -->
+        <section class="section section--dark blueprint-dark" id="security">
+            <div class="container security-grid">
+                <div>
+                    <span class="eyebrow" style="color:#f9d9a7;">Security & Auditability</span>
+                    <h2 class="section__title">Every approval, override, and refusal leaves an immutable trail.</h2>
+                    <p class="section__desc">
+                        BUILDFLOW intercepts critical actions through a centralized authorization layer. Denied actions
+                        immediately record a security incident with human-readable explanations and exportable CSV logs.
+                    </p>
+
+                    <div class="security-disclaimer">
+                        <i data-lucide="alert-triangle"></i>
+                        <div>
+                            <strong>Frontend Demonstration Security Notice:</strong> BUILDFLOW runs 100% in the browser
+                            using LocalStorage for hackathon demonstration purposes. Client-side authorization is not
+                            production-grade security and can be inspected or modified via browser developer tools.
+                            Public signup is restricted to non-privileged <em>Worker</em> accounts.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="audit-preview">
+                    <div class="audit-preview__bar">
+                        <span>RECENT AUDIT LEDGER STREAM</span>
+                        <span>CSV EXPORT READY</span>
+                    </div>
+                    <div id="landingAuditRows"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Band -->
+        <section class="cta-band">
+            <div class="container cta-band__inner">
+                <div>
+                    <h2>Test all six construction roles in seconds.</h2>
+                    <p>Sign in with any pre-configured demo role—Owner, Project Manager, Engineer, Site Supervisor,
+                        Worker, or Auditor—to experience tailored dashboards and live permission enforcement.</p>
+                </div>
+                <div class="cta-band__actions">
+                    <a href="login.html" class="btn btn-amber btn-lg">
+                        <i data-lucide="log-in"></i>
+                        Open Demo Login
+                    </a>
+                    <button type="button" class="btn btn-secondary btn-lg" id="resetDemoLandingBtn">
+                        <i data-lucide="rotate-ccw"></i>
+                        Reset Demo Data
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="brand-mark brand-mark--light" style="margin-bottom:14px;">
+                        <svg class="brand-mark__icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true">
+                            <rect width="36" height="36" rx="4" fill="#1C4E39" />
+                            <path
+                                d="M8 26V10H18.5C21.5376 10 24 12.0147 24 14.5C24 16.05 23.02 17.42 21.55 18.18C23.52 18.88 24.8 20.55 24.8 22.5C24.8 24.9853 22.3376 26 19.3 26H8Z"
+                                stroke="#F6F5F1" stroke-width="2.2" />
+                            <path d="M8 18H20.5" stroke="#F6F5F1" stroke-width="2.2" />
+                            <rect x="26.5" y="10" width="3.5" height="16" fill="#C26D0A" />
+                        </svg>
+                        <div class="brand-mark__text">
+                            <span class="brand-mark__name">BUILDFLOW</span>
+                            <span class="brand-mark__sub">Construction Project Management</span>
+                        </div>
+                    </div>
+                    <p style="font-size:0.86rem;max-width:300px;">
+                        "Plan Smarter. Build Better. Manage Everything." Built with HTML5, CSS3, and Vanilla JavaScript.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#overview">Project Portfolios</a></li>
+                        <li><a href="#workflow">7-Stage Execution</a></li>
+                        <li><a href="#features">Approval Chains</a></li>
+                        <li><a href="#analytics">Health Analytics</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Governance</h4>
+                    <ul>
+                        <li><a href="#rbac">Role-Permission Matrix</a></li>
+                        <li><a href="#features">Permission Simulator</a></li>
+                        <li><a href="#security">Security Audit Logs</a></li>
+                        <li><a href="#security">Client-Side Notice</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Access</h4>
+                    <ul>
+                        <li><a href="login.html">Demo Sign In</a></li>
+                        <li><a href="signup.html">Create Worker Account</a></li>
+                        <li><a href="dashboard.html">Workspace Dashboard</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 BUILDFLOW Construction Project Management System. Frontend Hackathon Edition.</span>
+                <span class="mono">LocalStorage Persistent State • Zero Backend</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/landing.js"></script>
+</body>
+
+</html>
